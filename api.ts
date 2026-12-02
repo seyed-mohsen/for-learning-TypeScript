@@ -1,4 +1,4 @@
-import type { Todo } from "./types"
+import type { Todo } from "./types.js"
 
 const BASE_URL = "https://jsonplaceholder.typicode.com/todos/";
 
