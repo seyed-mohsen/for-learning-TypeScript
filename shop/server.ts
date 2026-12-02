@@ -10,6 +10,7 @@ import {
   listCustomers,
 } from "./repo.js";
 import type { PurchaseItem, SortKey } from "./repo.js";
+import { authRouter, requireLogin } from "./auth-routes.js";
 
 const app = express();
 app.use(express.json());
@@ -60,6 +61,9 @@ function parseItems(value: unknown): PurchaseItem[] | undefined {
   }
   return items;
 }
+
+app.use(authRouter);
+app.use("/customers", requireLogin);
 
 app.get("/customers", async (req, res) => {
   const search = typeof req.query.search === "string" ? req.query.search : undefined;
